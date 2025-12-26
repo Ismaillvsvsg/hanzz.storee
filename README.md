@@ -1,2 +1,0 @@
-# hanzz.storee
-toko premium
