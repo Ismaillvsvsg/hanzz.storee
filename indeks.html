@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hanzz.Store - Solusi Akun Premium Kamu</title>
+    <!-- Load Tailwind CSS dari CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e3a8a',
+                        secondary: '#3b82f6',
+                        dark: '#0f172a',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Gaya Kustom untuk transisi tema */
+        :root {
+            --color-primary: #1e3a8a;
+            --color-secondary: #3b82f6;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .btn-action {
+            background-color: var(--color-secondary);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-action:hover {
+            background-color: #60a5fa;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+        .card-product {
+            transition: all 0.3s ease-in-out;
+        }
+        .card-product:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .dark .card-product:hover {
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Enhanced Hero Slider Styles */
+        .slider-container {
+            width: 100%;
+            max-width: 600px;
+            height: 380px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.2);
+        }
+        .dark .slider-container {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .slider-wrapper {
+            display: flex;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .slide {
+            flex: 0 0 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .slider-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(4px);
+            color: #1e293b;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.2s;
+        }
+        .dark .slider-nav-btn {
+            background: rgba(15, 23, 42, 0.6);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .slider-nav-btn:hover {
+            background: var(--color-secondary);
+            color: white;
+        }
+        .slider-nav-btn.prev { left: 15px; }
+        .slider-nav-btn.next { right: 15px; }
+
+        .slider-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .dark .dot {
+            background: rgba(255,255,255,0.3);
+        }
+        .dot.active {
+            background: var(--color-secondary);
+            width: 24px;
+            border-radius: 10px;
+        }
+
+        /* Package Selection Effects - Stroke Only */
+        .package-card {
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            border: 2px solid transparent; /* Default no visible border */
+            position: relative;
+        }
+        
+        /* Hover Effect */
+        .package-card:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+        }
+        
+        /* Selected Effect */
+        .package-card.selected {
+            border-color: var(--color-secondary);
+            background-color: rgba(59, 130, 246, 0.1); 
+            transform: none; 
+            box-shadow: none; 
+        }
+
+        /* Ensure text contrasts well when selected */
+        .package-card.selected .package-label {
+            color: var(--color-secondary);
+        }
+
+        /* FAQ Accordion Styling */
+        details summary::-webkit-details-marker {
+            display: none;
+        }
+        details[open] summary svg {
+            transform: rotate(180deg);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #1e3a8a;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-dark dark:text-slate-100 transition-colors duration-300">
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-50 bg-white/80 dark:bg-dark/95 shadow-lg backdrop-blur-sm border-b border-slate-200 dark:border-slate-800">
+        <nav class="container max-w-7xl mx-auto px-6 md:px-12 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold tracking-wider cursor-pointer" onclick="showPage('home')">
+                <span class="dark:text-white">Hanzz.</span><span class="text-secondary">Store</span>
+            </div>
+            
+            <div class="flex items-center space-x-4 md:space-x-8">
+                <div class="hidden md:flex space-x-6 text-sm font-medium">
+                    <a href="javascript:void(0)" onclick="showPage('home')" class="hover:text-secondary transition duration-150">Beranda</a>
+                    <a href="#produk" onclick="showPage('home')" class="hover:text-secondary transition duration-150">Produk</a>
+                    <a href="#faq" onclick="showPage('home')" class="hover:text-secondary transition duration-150">FAQ</a>
+                    <!-- Kontak mengarah ke Section Bawah -->
+                    <a href="#kontak" onclick="showPage('home')" class="hover:text-secondary transition duration-150">Kontak</a>
+                </div>
+
+                <!-- Admin Link (Visible for demo/manual access) -->
+                <button onclick="checkAdminSession()" class="text-xs font-bold text-slate-400 hover:text-secondary uppercase tracking-widest hidden md:block">
+                    Admin
+                </button>
+
+                <!-- Theme Toggle Button -->
+                <button onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-secondary transition-all shadow-sm border border-slate-200 dark:border-slate-700">
+                    <svg id="theme-icon-dark" class="w-5 h-5 hidden dark:block" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path></svg>
+                    <svg id="theme-icon-light" class="w-5 h-5 block dark:hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                </button>
+
+                <button class="md:hidden p-2 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 transition duration-150" onclick="toggleMobileMenu()">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 space-y-2 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-dark">
+            <a href="javascript:void(0)" class="block py-2 px-3 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800" onclick="showPage('home'); toggleMobileMenu()">Beranda</a>
+            <a href="#produk" class="block py-2 px-3 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800" onclick="showPage('home'); toggleMobileMenu()">Produk</a>
+            <a href="#faq" class="block py-2 px-3 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800" onclick="showPage('home'); toggleMobileMenu()">FAQ</a>
+            <!-- Kontak Langsung ke Section (Mobile) -->
+            <a href="#kontak" onclick="showPage('home'); toggleMobileMenu()" class="block py-2 px-3 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800">Kontak</a>
+            <button onclick="checkAdminSession(); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 text-secondary font-bold">Login Admin</button>
+        </div>
+    </header>
+
+    <!-- Halaman Beranda (Main Store) -->
+    <main id="page-home" class="fade-in">
+        <!-- Hero Section -->
+        <section class="pt-16 pb-16 md:pt-24 md:pb-32 container max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="lg:text-left text-center">
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight text-slate-900 dark:text-white">
+                        Koleksi Akun <span class="text-secondary">Premium</span> Produk Terbaik
+                    </h1>
+                    <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-400 mb-10 max-w-xl lg:mx-0 mx-auto leading-relaxed">
+                        Kami menawarkan akun premium terjamin dan legal. Upgrade pengalaman digital kamu sekarang dengan layanan cepat dan terpercaya!
+                    </p>
+                    <button class="btn-action px-10 py-4 text-lg font-semibold rounded-full shadow-xl text-white transform transition hover:scale-105" onclick="scrollToSection('produk')">
+                        Jelajahi Produk Kami
+                    </button>
+                </div>
+                
+                <!-- Kolom Kanan: Slideshow Pamflet (Dikembalikan) -->
+                <div class="relative flex justify-center lg:justify-end mt-12 lg:mt-0">
+                    <div class="slider-container bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xl">
+                        <div id="slider-wrapper" class="slider-wrapper">
+                            <!-- Slide 1: Welcome -->
+                            <div class="slide bg-gradient-to-br from-blue-100 to-white dark:from-blue-900 dark:to-black">
+                                <div class="px-8">
+                                    <h3 class="text-3xl font-bold mb-2 text-slate-900 dark:text-white uppercase tracking-tight">Hanzz.Store</h3>
+                                    <p class="text-secondary font-semibold text-lg mb-6">Solusi Digital Kamu</p>
+                                    <div class="bg-blue-500/10 border border-blue-500/20 p-5 rounded-2xl">
+                                        <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Dapatkan akses ke ratusan aplikasi premium dengan harga yang sangat terjangkau.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Slide 2: Netflix -->
+                            <div class="slide bg-gradient-to-br from-red-100 to-white dark:from-red-900 dark:to-black">
+                                <div class="px-8">
+                                    <span class="bg-red-600 text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider shadow-lg">Best Seller</span>
+                                    <h3 class="text-4xl font-black mt-6 mb-3 text-slate-900 dark:text-white">NETFLIX UHD</h3>
+                                    <p class="text-slate-600 dark:text-gray-300 mb-8 text-lg">Nonton film tanpa batas dengan kualitas terbaik 4K.</p>
+                                    <p class="text-3xl font-bold text-red-500 bg-red-500/10 inline-block px-4 py-2 rounded-xl">Mulai Rp 15.000</p>
+                                </div>
+                            </div>
+                            <!-- Slide 3: Spotify -->
+                            <div class="slide bg-gradient-to-br from-green-100 to-white dark:from-green-900 dark:to-black">
+                                <div class="px-8">
+                                    <h3 class="text-4xl font-black mb-3 text-slate-900 dark:text-white">SPOTIFY</h3>
+                                    <p class="text-secondary font-bold text-xl mb-6">Mendengarkan Tanpa Iklan</p>
+                                    <div class="flex justify-center space-x-3 mb-8">
+                                        <span class="w-10 h-1.5 bg-green-500 rounded-full"></span>
+                                        <span class="w-10 h-1.5 bg-green-500 rounded-full"></span>
+                                        <span class="w-10 h-1.5 bg-green-500 rounded-full"></span>
+                                    </div>
+                                    <p class="text-2xl font-bold text-green-600 dark:text-green-400">Cuma Rp 25.000</p>
+                                </div>
+                            </div>
+                            <!-- Slide 4: Canva -->
+                            <div class="slide bg-gradient-to-br from-purple-100 to-white dark:from-purple-900 dark:to-black">
+                                <div class="px-8">
+                                    <h3 class="text-4xl font-black mb-3 uppercase text-slate-900 dark:text-white">Canva Pro</h3>
+                                    <p class="text-slate-600 dark:text-gray-300 mb-6">Desain apapun seperti profesional tanpa batas.</p>
+                                    <ul class="text-sm text-left inline-block space-y-2 mb-8 text-slate-700 dark:text-slate-300">
+                                        <li>✅ Full Asset Premium & Font</li>
+                                        <li>✅ No Watermark & High Resolution</li>
+                                        <li>✅ Garansi Penuh Selama Aktif</li>
+                                    </ul>
+                                    <p class="text-2xl font-bold text-purple-600 dark:text-purple-400 bg-purple-500/10 px-4 py-2 rounded-xl">Mulai Rp 10.000</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Manual Navigation Buttons -->
+                        <div class="slider-nav-btn prev shadow-xl" onclick="prevSlide()">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        </div>
+                        <div class="slider-nav-btn next shadow-xl" onclick="nextSlide()">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </div>
+
+                        <!-- Dot Indicators -->
+                        <div id="slider-indicators" class="slider-indicators"></div>
+                    </div>
+                    <!-- Glow Effect -->
+                    <div class="absolute inset-0 z-[-1] bg-secondary opacity-20 blur-[80px] rounded-full w-2/3 h-2/3 mx-auto translate-y-10"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Section -->
+        <section id="produk" class="py-20 md:py-28 bg-slate-100 dark:bg-gray-800/20 transition-colors">
+            <div class="container max-w-7xl mx-auto px-6 md:px-12">
+                <h2 class="text-3xl font-bold text-center mb-6 text-slate-900 dark:text-white">Koleksi <span class="text-secondary">Produk</span> Terlaris</h2>
+                <p class="text-center text-slate-500 dark:text-slate-400 mb-12 max-w-2xl mx-auto">Temukan berbagai aplikasi premium pilihan dengan harga terbaik untuk kebutuhan hiburan dan produktivitas kamu.</p>
+                
+                <!-- Fitur Pencarian & Filter Kategori -->
+                <div class="max-w-4xl mx-auto mb-16 flex flex-col md:flex-row gap-6 items-center">
+                    <div class="relative group flex-grow w-full">
+                        <input type="text" id="search-input" onkeyup="handleSearch()" placeholder="Cari nama aplikasi..." 
+                               class="w-full bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-gray-700 rounded-3xl py-4 pl-6 pr-6 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-secondary/50 focus:border-secondary transition-all shadow-md placeholder-slate-400">
+                    </div>
+                    <div class="relative w-full md:w-64">
+                        <select id="category-filter" onchange="handleSearch()" 
+                                class="w-full bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-gray-700 rounded-3xl py-4 px-6 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-secondary/50 focus:border-secondary transition-all shadow-md cursor-pointer">
+                            <option value="Semua">Semua Kategori</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="product-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <!-- Produk Loading... -->
+                    <div class="col-span-full text-center text-gray-500">Memuat produk...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="py-20 bg-white dark:bg-dark transition-colors">
+            <div class="container max-w-4xl mx-auto px-6 md:px-12">
+                <h2 class="text-3xl font-bold text-center mb-4 text-slate-900 dark:text-white">Pertanyaan <span class="text-secondary">Populer</span> (FAQ)</h2>
+                <div class="space-y-4 mt-8">
+                    <details class="group bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700">
+                        <summary class="flex items-center justify-between p-6 cursor-pointer font-bold text-slate-800 dark:text-white">
+                            Bagaimana cara beli? <span class="text-secondary">▼</span>
+                        </summary>
+                        <div class="px-6 pb-6 text-sm text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700 pt-4">
+                            Pilih produk > Pilih paket > Klik "Bayar Sekarang" > Kirim pesan WA > Transfer > Akun dikirim.
+                        </div>
+                    </details>
+                    <details class="group bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700">
+                        <summary class="flex items-center justify-between p-6 cursor-pointer font-bold text-slate-800 dark:text-white">
+                            Apakah bergaransi? <span class="text-secondary">▼</span>
+                        </summary>
+                        <div class="px-6 pb-6 text-sm text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700 pt-4">
+                            Ya, garansi penuh selama durasi langganan jika mengikuti S&K.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kontak Section Sederhana -->
+        <section id="kontak" class="py-20 bg-slate-50 dark:bg-gray-900/40 transition-colors">
+            <div class="container max-w-7xl mx-auto px-6 md:px-12 text-center">
+                <h2 class="text-3xl font-bold mb-6 text-slate-900 dark:text-white">Butuh Bantuan Lebih Lanjut?</h2>
+                <p class="text-lg text-slate-600 dark:text-gray-400 mb-10 max-w-xl mx-auto">Tim kami siap melayani pertanyaan seputar produk atau bantuan transaksi kapan saja yang kamu butuhkan.</p>
+                <a href="https://wa.me/6282137254540" target="_blank" class="inline-block bg-green-600 hover:bg-green-700 px-10 py-4 rounded-full font-bold text-white shadow-xl transition transform hover:-translate-y-1 hover:scale-105">WhatsApp Admin</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Halaman Pembayaran (Tampilan Diperbaiki) -->
+    <main id="page-payment" class="hidden fade-in min-h-screen py-16 bg-white dark:bg-dark transition-colors">
+        <div class="container max-w-6xl mx-auto px-6">
+            <button onclick="showPage('home')" class="mb-8 flex items-center text-slate-500 hover:text-secondary font-bold transition">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                Kembali ke Toko
+            </button>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- Kolom Kiri (Lebih Lebar - 8 Kolom) -->
+                <div class="lg:col-span-8 space-y-8">
+                    <!-- Informasi Produk -->
+                    <div class="bg-slate-50 dark:bg-gray-800 p-8 rounded-3xl border border-slate-200 dark:border-gray-700 shadow-sm flex flex-col h-full relative">
+                        <h2 class="text-xl font-bold mb-6 text-slate-900 dark:text-white border-b border-slate-200 dark:border-gray-700 pb-4">Informasi Pembelian</h2>
+                        
+                        <!-- Header Produk dengan Ikon -->
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <h3 id="pay-product-name" class="text-3xl font-extrabold text-secondary mb-2 leading-tight">Product Name</h3>
+                                <div class="flex flex-wrap gap-2">
+                                    <span id="pay-product-cat" class="px-2.5 py-0.5 rounded-md bg-slate-200 dark:bg-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300">Category</span>
+                                    <span id="pay-product-type" class="px-2.5 py-0.5 rounded-md bg-blue-100 dark:bg-blue-900/30 text-xs font-bold text-blue-600 dark:text-blue-400">Private</span>
+                                    <span id="pay-product-status" class="px-2.5 py-0.5 rounded-md bg-green-100 dark:bg-green-900/30 text-xs font-bold text-green-600 dark:text-green-400">Ready Stock</span>
+                                </div>
+                            </div>
+                            <!-- Ikon Produk -->
+                            <div id="pay-product-icon" class="text-5xl bg-white dark:bg-gray-900 p-3 rounded-2xl shadow-sm border border-slate-100 dark:border-gray-600 flex-shrink-0">
+                                🎁
+                            </div>
+                        </div>
+                        
+                        <!-- Pilihan Paket -->
+                        <div class="mb-8 flex-grow">
+                            <h4 class="font-bold text-sm text-slate-900 dark:text-white mb-4 uppercase tracking-wider text-slate-500">Pilih Paket:</h4>
+                            <div id="package-selector" class="grid grid-cols-2 gap-4">
+                                <!-- JS akan mengisi ini -->
+                            </div>
+                        </div>
+
+                        <!-- Footer Kotak: Jumlah di Kanan Bawah -->
+                        <div class="flex flex-col sm:flex-row justify-between items-center pt-6 border-t border-slate-200 dark:border-gray-700 mt-auto">
+                            <div class="mb-4 sm:mb-0 text-center sm:text-left">
+                                <h4 class="font-bold text-sm text-slate-900 dark:text-white uppercase tracking-wider">Jumlah Pesanan</h4>
+                                <p class="text-xs text-slate-500 dark:text-gray-400 mt-1">Maksimal 50 item per transaksi</p>
+                            </div>
+                            
+                            <div class="flex items-center bg-white dark:bg-gray-900 rounded-2xl border border-slate-200 dark:border-gray-600 p-1 shadow-sm">
+                                <button onclick="updateQuantity(-1)" class="w-12 h-10 flex items-center justify-center rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-white transition font-bold text-lg">-</button>
+                                <span id="quantity-display" class="w-14 text-center font-bold text-xl text-slate-900 dark:text-white">1</span>
+                                <button onclick="updateQuantity(1)" class="w-12 h-10 flex items-center justify-center rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-white transition font-bold text-lg">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alur Pembelian (Terpisah) -->
+                    <div class="bg-slate-50 dark:bg-gray-800 p-8 rounded-3xl border border-slate-200 dark:border-gray-700 shadow-sm">
+                        <h3 class="text-lg font-bold mb-6 text-slate-900 dark:text-white border-b border-slate-200 dark:border-gray-700 pb-4">Alur Pembelian</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 w-8 h-8 rounded-full bg-secondary text-white flex items-center justify-center font-bold text-sm">1</div>
+                                <div class="ml-4">
+                                    <h3 class="font-semibold text-slate-900 dark:text-white text-base">Cek Pesanan</h3>
+                                    <p class="text-sm text-slate-500 dark:text-gray-400 mt-1">Pastikan produk dan nomor WhatsApp Anda sudah benar.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 w-8 h-8 rounded-full bg-secondary text-white flex items-center justify-center font-bold text-sm">2</div>
+                                <div class="ml-4">
+                                    <h3 class="font-semibold text-slate-900 dark:text-white text-base">Buat Pesanan</h3>
+                                    <p class="text-sm text-slate-500 dark:text-gray-400 mt-1">Klik tombol <span class="font-bold text-secondary">"Bayar Sekarang"</span>. Kamu akan diarahkan ke WhatsApp Admin.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 w-8 h-8 rounded-full bg-secondary text-white flex items-center justify-center font-bold text-sm">3</div>
+                                <div class="ml-4">
+                                    <h3 class="font-semibold text-slate-900 dark:text-white text-base">Pembayaran</h3>
+                                    <p class="text-sm text-slate-500 dark:text-gray-400 mt-1">Admin akan memberikan info rekening/QRIS. Lakukan transfer dan kirim bukti.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 w-8 h-8 rounded-full bg-secondary text-white flex items-center justify-center font-bold text-sm">4</div>
+                                <div class="ml-4">
+                                    <h3 class="font-semibold text-slate-900 dark:text-white text-base">Proses & Terima</h3>
+                                    <p class="text-sm text-slate-500 dark:text-gray-400 mt-1">Akun premium akan diproses dan dikirimkan langsung melalui chat WhatsApp.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan (Lebih Kecil - 4 Kolom) -->
+                <div class="lg:col-span-4">
+                    <div class="bg-slate-50 dark:bg-gray-800 p-6 rounded-3xl border border-slate-200 dark:border-gray-700 shadow-xl sticky top-24">
+                        <h2 class="text-xl font-bold mb-6 text-slate-900 dark:text-white border-b border-slate-200 dark:border-gray-700 pb-4">Ringkasan Pesanan</h2>
+                        <div class="space-y-4 mb-8 text-sm">
+                            <div class="flex justify-between items-center text-slate-500 dark:text-gray-400">
+                                <span>Harga Paket</span>
+                                <span id="pay-price-unit" class="font-bold text-slate-900 dark:text-white text-base">Rp 0</span>
+                            </div>
+                            <div class="flex justify-between items-center text-slate-500 dark:text-gray-400">
+                                <span>Jumlah Item</span>
+                                <span id="pay-quantity-display" class="font-bold text-slate-900 dark:text-white text-base">1x</span>
+                            </div>
+                            <div class="flex justify-between items-center pt-4 border-t border-slate-200 dark:border-gray-600">
+                                <span class="font-bold text-lg text-slate-900 dark:text-white">Total Tagihan</span>
+                                <span id="pay-price-total" class="text-2xl font-extrabold text-secondary">Rp 0</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-2 ml-1">Nomor WhatsApp Kamu</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                    <span class="text-slate-400 font-bold">📞</span>
+                                </div>
+                                <input type="text" id="pay-phone" placeholder="Contoh: 081234567890" 
+                                       class="w-full bg-white dark:bg-gray-900 border border-slate-200 dark:border-gray-600 rounded-2xl pl-12 pr-4 py-4 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-secondary/50 font-medium transition shadow-inner">
+                            </div>
+                        </div>
+                        
+                        <button class="w-full btn-action py-4 rounded-2xl font-bold text-white shadow-lg text-lg hover:scale-[1.02] transform transition flex items-center justify-center group" onclick="processPayment()">
+                            <span>Bayar Sekarang</span>
+                            <svg class="w-5 h-5 ml-2 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </button>
+                        
+                        <p class="text-center text-xs text-slate-400 mt-4">
+                            <span class="inline-block w-2 h-2 bg-green-500 rounded-full mr-1"></span> Transaksi Aman & Terpercaya
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- HALAMAN ADMIN (LOGIN & DASHBOARD) -->
+    <main id="page-admin-login" class="hidden fade-in min-h-screen py-20 flex items-center justify-center">
+        <div class="w-full max-w-md bg-white dark:bg-gray-800 p-8 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-2xl">
+            <h2 class="text-2xl font-bold text-center mb-6 text-slate-900 dark:text-white">Admin Login</h2>
+            <input type="text" id="admin-user" placeholder="Username" class="w-full mb-4 px-4 py-3 rounded-xl bg-slate-100 dark:bg-gray-900 border border-gray-300 dark:border-gray-600 text-slate-900 dark:text-white">
+            <input type="password" id="admin-pass" placeholder="Password" class="w-full mb-6 px-4 py-3 rounded-xl bg-slate-100 dark:bg-gray-900 border border-gray-300 dark:border-gray-600 text-slate-900 dark:text-white">
+            <button onclick="doAdminLogin()" class="w-full btn-action py-3 rounded-xl font-bold text-white">Masuk</button>
+            <button onclick="showPage('home')" class="w-full mt-4 text-sm text-slate-500 hover:text-secondary">Kembali ke Beranda</button>
+        </div>
+    </main>
+
+    <main id="page-admin-dashboard" class="hidden fade-in min-h-screen py-10 bg-slate-50 dark:bg-dark">
+        <div class="container max-w-6xl mx-auto px-6">
+            <div class="flex justify-between items-center mb-8">
+                <h1 class="text-3xl font-bold text-slate-900 dark:text-white">Dashboard Admin</h1>
+                <div class="space-x-4">
+                    <button onclick="showAddProductModal()" class="btn-action px-6 py-2 rounded-lg font-bold text-white text-sm">+ Tambah Produk</button>
+                    <button onclick="logoutAdmin()" class="bg-red-500 hover:bg-red-600 px-6 py-2 rounded-lg font-bold text-white text-sm">Logout</button>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow overflow-hidden border border-gray-200 dark:border-gray-700">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm text-slate-600 dark:text-slate-300">
+                        <thead class="bg-slate-100 dark:bg-gray-700 uppercase font-bold text-xs">
+                            <tr>
+                                <th class="p-4">Nama Produk</th>
+                                <th class="p-4">Kategori</th>
+                                <th class="p-4">Tipe</th>
+                                <th class="p-4">Stok</th>
+                                <th class="p-4 text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-product-list">
+                            <!-- Rows by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Tambah/Edit Produk (Updated) -->
+    <div id="product-modal" class="fixed inset-0 z-[60] hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-lg p-6 shadow-2xl border border-gray-700 max-h-[90vh] overflow-y-auto">
+            <h3 id="modal-title" class="text-xl font-bold mb-4 text-slate-900 dark:text-white">Tambah Produk</h3>
+            <input type="hidden" id="edit-id">
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold mb-1 text-slate-500 dark:text-gray-400">Nama Produk</label>
+                    <input type="text" id="inp-name" class="w-full bg-slate-100 dark:bg-gray-900 border border-gray-600 rounded-lg px-3 py-2 text-slate-900 dark:text-white">
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold mb-1 text-slate-500 dark:text-gray-400">Kategori</label>
+                        <input type="text" id="inp-cat" class="w-full bg-slate-100 dark:bg-gray-900 border border-gray-600 rounded-lg px-3 py-2 text-slate-900 dark:text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1 text-slate-500 dark:text-gray-400">Icon (Emoji)</label>
+                        <input type="text" id="inp-icon" class="w-full bg-slate-100 dark:bg-gray-900 border border-gray-600 rounded-lg px-3 py-2 text-slate-900 dark:text-white">
+                    </div>
+                </div>
+
+                <!-- Input Tipe & Status -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold mb-1 text-slate-500 dark:text-gray-400">Tipe Akun</label>
+                        <select id="inp-type" class="w-full bg-slate-100 dark:bg-gray-900 border border-gray-600 rounded-lg px-3 py-2 text-slate-900 dark:text-white cursor-pointer">
+                            <option value="Private">Private</option>
+                            <option value="Shared">Shared</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1 text-slate-500 dark:text-gray-400">Status Stok</label>
+                        <select id="inp-status" class="w-full bg-slate-100 dark:bg-gray-900 border border-gray-600 rounded-lg px-3 py-2 text-slate-900 dark:text-white cursor-pointer">
+                            <option value="Ready Stock">Ready Stock</option>
+                            <option value="Kosong">Kosong</option>
+                            <option value="Pre-Order">Pre-Order</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="border-t border-gray-700 pt-4">
+                    <label class="block text-sm font-bold mb-2 text-secondary">Paket Harga</label>
+                    <div id="inp-packages-container" class="space-y-3 mb-3">
+                        <!-- Dynamic Packages Inputs -->
+                    </div>
+                    <button type="button" onclick="addPackageInput()" class="text-xs text-secondary hover:underline">+ Tambah Varian Paket</button>
+                </div>
+            </div>
+
+            <div class="mt-6 flex justify-end space-x-3">
+                <button onclick="closeModal()" class="px-4 py-2 rounded-lg bg-gray-200 dark:bg-gray-700 text-slate-700 dark:text-white text-sm font-bold">Batal</button>
+                <button onclick="saveProduct()" class="btn-action px-6 py-2 rounded-lg text-white text-sm font-bold">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-[#0b1222] py-12 border-t border-slate-200 dark:border-gray-800 transition-colors">
+        <div class="container max-w-7xl mx-auto px-6 md:px-12 text-center">
+            <div class="mb-6 text-xl font-bold tracking-wider">
+                <span class="dark:text-white">Hanzz.</span><span class="text-secondary">Store</span>
+            </div>
+            <p class="text-sm text-slate-400">&copy; 2025 Hanzz.Store. All Rights Reserved. Solusi Digital Premium Terpercaya.</p>
+        </div>
+    </footer>
+
+    <!-- Firebase SDKs -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInWithCustomToken, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDPap5Kds2gzFXGoCuAZsbmf2ceOpImHRY",
+            authDomain: "hanzz-store-db.firebaseapp.com",
+            projectId: "hanzz-store-db",
+            storageBucket: "hanzz-store-db.firebasestorage.app",
+            messagingSenderId: "194387721466",
+            appId: "1:194387721466:web:c55326f5cd652ba55bdd43"
+            };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        // Global State for Products
+        window.products = [];
+        let unsubscribe = null;
+
+        // --- AUTH & INIT ---
+        async function initApp() {
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                // Listen to products real-time
+                const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'products');
+                unsubscribe = onSnapshot(colRef, (snapshot) => {
+                    const fetched = [];
+                    snapshot.forEach(doc => {
+                        fetched.push({ id: doc.id, ...doc.data() });
+                    });
+                    
+                    // If empty (first run), seed data (only if we have permission to write, otherwise use static)
+                    if (fetched.length === 0 && snapshot.metadata.hasPendingWrites === false) {
+                        seedInitialData().catch(err => {
+                            console.log("Seeding skipped/failed (likely permission), using static data.");
+                            window.products = getStaticProducts();
+                            renderProducts();
+                            populateCategories();
+                        });
+                    } else {
+                        window.products = fetched;
+                        renderProducts();
+                        populateCategories();
+                        if(!document.getElementById('page-admin-dashboard').classList.contains('hidden')) {
+                            renderAdminTable();
+                        }
+                    }
+                }, (error) => {
+                    console.error("Snapshot error:", error);
+                    // Fallback to static data on permission error
+                    window.products = getStaticProducts();
+                    renderProducts();
+                    populateCategories();
+                });
+                
+                // Check theme
+                const savedTheme = localStorage.getItem('theme') || 'dark';
+                document.documentElement.classList.toggle('dark', savedTheme === 'dark');
+                
+                // Initialize Slider
+                initSlider();
+
+            } catch (e) {
+                console.error("Auth/Init Error:", e);
+                // Fallback for UI if offline/error (Static Data)
+                window.products = getStaticProducts();
+                renderProducts();
+                populateCategories();
+                initSlider();
+            }
+        }
+
+        async function seedInitialData() {
+            const staticData = getStaticProducts();
+            const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'products');
+            // Try to add one doc first to check permissions
+            try {
+                for(const p of staticData) {
+                    await addDoc(colRef, p);
+                }
+            } catch(e) {
+                console.warn("Write permission denied during seeding.");
+                throw e; 
+            }
+        }
+
+        function getStaticProducts() {
+            return [
+                { name: "Spotify Premium", category: "Musik", icon: "🎵", type: "Private", status: "Ready Stock", packages: [{dur: "1 Bulan", price: 25000}] },
+                { name: "Netflix UHD", category: "Hiburan", icon: "🎬", type: "Shared", status: "Ready Stock", packages: [{dur: "1 Minggu", price: 15000}, {dur: "1 Bulan", price: 50000}] },
+                { name: "Canva Pro", category: "Desain", icon: "🎨", type: "Private", status: "Ready Stock", packages: [{dur: "1 Bulan", price: 10000}, {dur: "1 Tahun", price: 30000}] },
+                { name: "ChatGPT Plus", category: "Productivity", icon: "🤖", type: "Shared", status: "Pre-Order", packages: [{dur: "1 Bulan", price: 120000}] },
+                { name: "CapCut Pro", category: "Video", icon: "✂️", type: "Private", status: "Ready Stock", packages: [{dur: "1 Bulan", price: 35000}] }
+            ];
+        }
+
+        // --- GLOBAL WINDOW FUNCTIONS ---
+        // (Expose functions to HTML onclick)
+        
+        window.toggleTheme = function() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+        }
+
+        window.showPage = function(pageId) {
+            document.querySelectorAll('main').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`page-${pageId}`).classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        window.toggleMobileMenu = function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        window.scrollToSection = function(id) {
+            const el = document.getElementById(id);
+            if(el) el.scrollIntoView({behavior:'smooth'});
+        }
+
+        // --- SLIDER LOGIC (Restored) ---
+        let currentSlide = 0;
+        let sliderInterval;
+
+        window.updateSliderPosition = function() {
+            const wrapper = document.getElementById('slider-wrapper');
+            if(!wrapper) return;
+            const dots = document.querySelectorAll('.dot');
+            wrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+            dots.forEach((dot, idx) => dot.classList.toggle('active', idx === currentSlide));
+        }
+
+        window.nextSlide = function() {
+            const totalSlides = document.querySelectorAll('.slide').length;
+            if(totalSlides === 0) return;
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSliderPosition();
+            resetAutoSlide();
+        }
+
+        window.prevSlide = function() {
+            const totalSlides = document.querySelectorAll('.slide').length;
+            if(totalSlides === 0) return;
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateSliderPosition();
+            resetAutoSlide();
+        }
+
+        window.setSlide = function(idx) {
+            currentSlide = idx;
+            updateSliderPosition();
+            resetAutoSlide();
+        }
+
+        window.startAutoSlide = function() {
+            if(sliderInterval) clearInterval(sliderInterval);
+            sliderInterval = setInterval(nextSlide, 5000);
+        }
+
+        window.resetAutoSlide = function() {
+            clearInterval(sliderInterval);
+            startAutoSlide();
+        }
+
+        window.initSlider = function() {
+            const totalSlides = document.querySelectorAll('.slide').length;
+            const indicators = document.getElementById('slider-indicators');
+            if(!indicators) return;
+            indicators.innerHTML = Array.from({length: totalSlides}, (_, i) => `<div class="dot ${i === 0 ? 'active' : ''}" onclick="setSlide(${i})"></div>`).join('');
+            startAutoSlide();
+        }
+
+        // --- CLIENT STORE LOGIC ---
+        window.selectedProduct = null;
+        window.selectedPackageIndex = 0;
+        window.selectedQuantity = 1;
+
+        window.renderProducts = function(data = window.products) {
+            const list = document.getElementById('product-list');
+            if(!list) return;
+            
+            if (data.length === 0) {
+                list.innerHTML = '<div class="col-span-full text-center py-10 text-slate-500">Tidak ada produk ditemukan.</div>';
+                return;
+            }
+
+            list.innerHTML = data.map((p, idx) => {
+                // Find min price for display
+                const prices = p.packages.map(k => parseInt(k.price));
+                const minPrice = Math.min(...prices);
+                
+                return `
+                <div class="card-product p-8 rounded-[2rem] border border-slate-200 dark:border-gray-700 bg-white dark:bg-[#1e293b] shadow-sm fade-in">
+                    <div class="text-5xl mb-6">${p.icon}</div>
+                    <h3 class="text-2xl font-bold mb-1 text-slate-900 dark:text-white">${p.name}</h3>
+                    <p class="text-base text-secondary mb-6 font-medium">${p.category}</p>
+                    <div class="flex justify-between items-center border-t border-slate-100 dark:border-gray-700 pt-6 mt-2">
+                        <span class="text-xl font-bold text-slate-900 dark:text-white">Rp ${minPrice.toLocaleString('id-ID')}</span>
+                        <button onclick="goToPaymentById('${p.id || idx}')" class="btn-action px-6 py-2 rounded-2xl font-bold text-sm text-white shadow-md">Beli</button>
+                    </div>
+                </div>
+            `}).join('');
+        }
+
+        window.populateCategories = function() {
+            const filter = document.getElementById('category-filter');
+            if(!filter) return;
+            const categories = ["Semua", ...new Set(window.products.map(p => p.category))];
+            filter.innerHTML = categories.map(cat => `<option value="${cat}">${cat}</option>`).join('');
+        }
+
+        window.handleSearch = function() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const category = document.getElementById('category-filter').value;
+            const filtered = window.products.filter(p => {
+                const matchesQuery = p.name.toLowerCase().includes(query);
+                const matchesCategory = category === "Semua" || p.category === category;
+                return matchesQuery && matchesCategory;
+            });
+            renderProducts(filtered);
+        }
+
+        window.goToPaymentById = function(id) {
+            // Support both string IDs (Firestore) and numeric (fallback)
+            window.selectedProduct = window.products.find(p => p.id === id) || window.products[id];
+            
+            if (!window.selectedProduct) return;
+
+            window.selectedPackageIndex = 0;
+            window.selectedQuantity = 1;
+            
+            // Render Package Cards
+            const selector = document.getElementById('package-selector');
+            selector.innerHTML = window.selectedProduct.packages.map((pkg, idx) => `
+                <div class="package-card bg-white dark:bg-gray-900/50 p-5 rounded-2xl text-center border border-slate-200 dark:border-gray-700 shadow-sm ${idx === 0 ? 'selected' : ''}" 
+                     onclick="updatePackageSelection(${idx})">
+                    <p class="package-label text-[10px] text-slate-400 dark:text-gray-400 font-bold uppercase tracking-widest mb-1 transition-colors">Durasi</p>
+                    <p class="font-extrabold text-lg text-slate-900 dark:text-white">${pkg.dur}</p>
+                    <div class="mt-2 inline-block px-3 py-1 rounded-full bg-secondary/10 border border-secondary/20">
+                        <p class="text-secondary font-bold text-sm">Rp ${parseInt(pkg.price).toLocaleString('id-ID')}</p>
+                    </div>
+                </div>
+            `).join('');
+            
+            updatePaymentDetails();
+            showPage('payment');
+        }
+
+        window.updatePackageSelection = function(idx) {
+            window.selectedPackageIndex = idx;
+            document.querySelectorAll('.package-card').forEach((c, i) => c.classList.toggle('selected', i === idx));
+            updatePaymentDetails();
+        }
+
+        window.updateQuantity = function(val) {
+            const newVal = window.selectedQuantity + val;
+            if(newVal >= 1 && newVal <= 50) {
+                window.selectedQuantity = newVal;
+                updatePaymentDetails();
+            }
+        }
+
+        window.updatePaymentDetails = function() {
+            const pkg = window.selectedProduct.packages[window.selectedPackageIndex];
+            const totalPrice = pkg.price * window.selectedQuantity;
+            
+            document.getElementById('pay-product-name').innerText = window.selectedProduct.name;
+            document.getElementById('pay-product-cat').innerText = window.selectedProduct.category;
+            // Add icon to the new prominent display
+            document.getElementById('pay-product-icon').innerText = window.selectedProduct.icon;
+            
+            // Set Type and Status text
+            const typeEl = document.getElementById('pay-product-type');
+            const statusEl = document.getElementById('pay-product-status');
+            
+            typeEl.innerText = window.selectedProduct.type || "Private";
+            const statusText = window.selectedProduct.status || "Ready Stock";
+            statusEl.innerText = statusText;
+
+            // Color logic for status
+            if(statusText === 'Kosong') {
+                statusEl.className = "px-2.5 py-0.5 rounded-md bg-red-100 dark:bg-red-900/30 text-xs font-bold text-red-600 dark:text-red-400";
+            } else if (statusText === 'Pre-Order') {
+                statusEl.className = "px-2.5 py-0.5 rounded-md bg-yellow-100 dark:bg-yellow-900/30 text-xs font-bold text-yellow-600 dark:text-yellow-400";
+            } else {
+                statusEl.className = "px-2.5 py-0.5 rounded-md bg-green-100 dark:bg-green-900/30 text-xs font-bold text-green-600 dark:text-green-400";
+            }
+
+            document.getElementById('quantity-display').innerText = window.selectedQuantity;
+            document.getElementById('pay-price-unit').innerText = `Rp ${parseInt(pkg.price).toLocaleString('id-ID')}`;
+            document.getElementById('pay-quantity-display').innerText = `${window.selectedQuantity}x`;
+            document.getElementById('pay-price-total').innerText = `Rp ${totalPrice.toLocaleString('id-ID')}`;
+        }
+
+        window.processPayment = function() {
+            const phone = document.getElementById('pay-phone').value;
+            if(!phone || phone.length < 8) { alert("Nomor WhatsApp wajib diisi!"); return; }
+            
+            const pkg = window.selectedProduct.packages[window.selectedPackageIndex];
+            const totalPrice = pkg.price * window.selectedQuantity;
+            
+            const message = `Halo Hanzz.Store!\n\nSaya ingin memesan:\nProduk: ${window.selectedProduct.name}\nPaket: ${pkg.dur}\nJumlah: ${window.selectedQuantity} Akun\nTotal Bayar: Rp ${totalPrice.toLocaleString('id-ID')}\nWhatsApp: ${phone}\n\nMohon proses pesanan saya.`;
+            
+            window.open(`https://wa.me/6282137254540?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        // --- ADMIN BACKEND LOGIC ---
+        
+        window.checkAdminSession = function() {
+            if(sessionStorage.getItem('admin_logged_in') === 'true') {
+                showPage('admin-dashboard');
+                renderAdminTable();
+            } else {
+                showPage('admin-login');
+            }
+        }
+
+        window.doAdminLogin = function() {
+            const u = document.getElementById('admin-user').value;
+            const p = document.getElementById('admin-pass').value;
+            // Simple Client-side Check
+            if(u === 'admin' && p === 'admin123') {
+                sessionStorage.setItem('admin_logged_in', 'true');
+                checkAdminSession();
+            } else {
+                alert("Username atau Password salah!");
+            }
+        }
+
+        window.logoutAdmin = function() {
+            sessionStorage.removeItem('admin_logged_in');
+            showPage('home');
+        }
+
+        window.renderAdminTable = function() {
+            const tbody = document.getElementById('admin-product-list');
+            tbody.innerHTML = window.products.map(p => `
+                <tr class="border-b border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/50">
+                    <td class="p-4 font-bold text-slate-900 dark:text-white flex items-center gap-3">
+                        <span class="text-2xl">${p.icon}</span> ${p.name}
+                    </td>
+                    <td class="p-4">${p.category}</td>
+                    <td class="p-4 text-xs">${p.type || 'Private'}</td>
+                    <td class="p-4 text-xs font-bold ${p.status === 'Kosong' ? 'text-red-500' : 'text-green-500'}">${p.status || 'Ready'}</td>
+                    <td class="p-4 text-center">
+                        <button onclick="editProduct('${p.id}')" class="text-blue-500 hover:underline mr-3">Edit</button>
+                        <button onclick="removeProduct('${p.id}')" class="text-red-500 hover:underline">Hapus</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // -- CRUD Operations --
+        
+        window.showAddProductModal = function() {
+            document.getElementById('modal-title').innerText = "Tambah Produk Baru";
+            document.getElementById('edit-id').value = "";
+            document.getElementById('inp-name').value = "";
+            document.getElementById('inp-cat').value = "";
+            document.getElementById('inp-icon').value = "";
+            document.getElementById('inp-type').value = "Private";
+            document.getElementById('inp-status').value = "Ready Stock";
+            document.getElementById('inp-packages-container').innerHTML = "";
+            addPackageInput(); // Add 1 default empty package row
+            document.getElementById('product-modal').classList.remove('hidden');
+        }
+
+        window.closeModal = function() {
+            document.getElementById('product-modal').classList.add('hidden');
+        }
+
+        window.addPackageInput = function(dur = "", price = "") {
+            const div = document.createElement('div');
+            div.className = "flex space-x-2";
+            div.innerHTML = `
+                <input type="text" placeholder="Durasi (1 Bulan)" class="w-1/2 p-2 rounded bg-slate-100 dark:bg-gray-900 border border-gray-600 text-sm pkg-dur" value="${dur}">
+                <input type="number" placeholder="Harga (25000)" class="w-1/2 p-2 rounded bg-slate-100 dark:bg-gray-900 border border-gray-600 text-sm pkg-price" value="${price}">
+                <button onclick="this.parentElement.remove()" class="text-red-500 px-2">x</button>
+            `;
+            document.getElementById('inp-packages-container').appendChild(div);
+        }
+
+        window.editProduct = function(id) {
+            const p = window.products.find(x => x.id === id);
+            if(!p) return;
+
+            document.getElementById('modal-title').innerText = "Edit Produk";
+            document.getElementById('edit-id').value = id;
+            document.getElementById('inp-name').value = p.name;
+            document.getElementById('inp-cat').value = p.category;
+            document.getElementById('inp-icon').value = p.icon;
+            document.getElementById('inp-type').value = p.type || "Private";
+            document.getElementById('inp-status').value = p.status || "Ready Stock";
+            
+            const pkgCont = document.getElementById('inp-packages-container');
+            pkgCont.innerHTML = "";
+            p.packages.forEach(pkg => addPackageInput(pkg.dur, pkg.price));
+            
+            document.getElementById('product-modal').classList.remove('hidden');
+        }
+
+        window.saveProduct = async function() {
+            const id = document.getElementById('edit-id').value;
+            const name = document.getElementById('inp-name').value;
+            const category = document.getElementById('inp-cat').value;
+            const icon = document.getElementById('inp-icon').value;
+            const type = document.getElementById('inp-type').value;
+            const status = document.getElementById('inp-status').value;
+            
+            // Collect packages
+            const pkgDurs = document.querySelectorAll('.pkg-dur');
+            const pkgPrices = document.querySelectorAll('.pkg-price');
+            const packages = [];
+            for(let i=0; i<pkgDurs.length; i++) {
+                if(pkgDurs[i].value && pkgPrices[i].value) {
+                    packages.push({dur: pkgDurs[i].value, price: parseInt(pkgPrices[i].value)});
+                }
+            }
+
+            if(!name || packages.length === 0) {
+                alert("Nama dan minimal 1 paket harus diisi!");
+                return;
+            }
+
+            const productData = { name, category, icon, type, status, packages };
+            const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'products');
+
+            try {
+                if(id) {
+                    // Update
+                    await updateDoc(doc(colRef, id), productData);
+                } else {
+                    // Add
+                    await addDoc(colRef, productData);
+                }
+                closeModal();
+            } catch(e) {
+                console.error("Save Error", e);
+                alert("Gagal menyimpan: " + e.message);
+            }
+        }
+
+        window.removeProduct = async function(id) {
+            if(!confirm("Yakin ingin menghapus produk ini?")) return;
+            try {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', id));
+            } catch(e) {
+                alert("Gagal menghapus: " + e.message);
+            }
+        }
+
+        // Initialize App
+        initApp();
+    </script>
+</body>
+</html>
